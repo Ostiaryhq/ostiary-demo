@@ -58,7 +58,7 @@ export default async function DashboardOverviewPage({ params }: { params: Promis
           </AlertDescription>
         </Alert>
       ) : null}
-      <DashboardChecklist />
+      <DashboardChecklist lockedSignIn={Boolean(demo)} />
     </div>
   );
 }

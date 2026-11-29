@@ -49,13 +49,13 @@ function useCounts() {
  * The overview's security checklist: email verified, two-factor authentication, a passkey, and
  * other signed-in devices. What is left to do comes first, each with a link to its tab.
  */
-export function DashboardChecklist() {
+export function DashboardChecklist({ lockedSignIn = false }: { lockedSignIn?: boolean }) {
   const t = useTranslations("dashboard.checklist");
   const { data } = useDashboardSession();
   const counts = useCounts();
   const { emailVerified, twoFactorEnabled } = data.user;
 
-  const items: Item[] = [
+  let items: Item[] = [
     {
       id: "email",
       done: emailVerified,
@@ -90,6 +90,8 @@ export function DashboardChecklist() {
       },
     );
   }
+  // DEMO_MODE: the example accounts' sign-in methods are locked, so there is nothing to turn on.
+  if (lockedSignIn) items = items.filter((item) => item.id !== "two-factor" && item.id !== "passkeys");
   const sorted = [...items].sort((a, b) => Number(a.done) - Number(b.done));
   const left = items.filter((item) => !item.done).length;
 
