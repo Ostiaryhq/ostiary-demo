@@ -24,7 +24,8 @@ export default async function DashboardSecurityPage({
   const t = await getTranslations({ locale, namespace: "dashboard" });
   const { session } = await getDashboardContext();
   // DEMO_MODE: the shared admin account is not asked to turn on two-factor authentication.
-  const twoFactorRequired = !demoAccount(session?.user.email) && adminNeedsTwoFactor(session?.user, env.REQUIRE_ADMIN_2FA === "true");
+  const demo = Boolean(demoAccount(session?.user.email));
+  const twoFactorRequired = !demo && adminNeedsTwoFactor(session?.user, env.REQUIRE_ADMIN_2FA === "true");
   const [socialProviders, policy] = await Promise.all([enabledSocialProviders(), currentAuthPolicy()]);
 
   return (
@@ -36,6 +37,7 @@ export default async function DashboardSecurityPage({
         minPasswordLength={policy.minPasswordLength}
         signOutOnPasswordChange={policy.signOutOnPasswordChange}
         returnUrl={returnUrl}
+        lockedSignIn={demo}
       />
     </>
   );

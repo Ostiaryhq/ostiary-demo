@@ -14,6 +14,8 @@ import { describeUserAgent } from "@ostiary/core/lib/security/user-agent";
 import { Badge } from "@ostiary/core/components/ui/badge";
 import { getHtmlLang } from "@ostiary/core/i18n/locale-html";
 import type { AppLocale } from "@ostiary/core/i18n/routing";
+import { FlaskConical } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@ostiary/core/components/ui/alert";
 import { Button } from "@ostiary/core/components/ui/button";
 import {
   Card,
@@ -80,7 +82,10 @@ export function DashboardSecuritySection({
   minPasswordLength,
   signOutOnPasswordChange,
   returnUrl,
+  lockedSignIn = false,
 }: {
+  /** DEMO_MODE: an example account, whose password and sign-in methods cannot change. */
+  lockedSignIn?: boolean;
   /** An app sign-in to resume once two-factor is on (two-factor-policy.ts). */
   returnUrl?: string;
   /** From the session and password policy (admin console, Security). */
@@ -93,6 +98,7 @@ export function DashboardSecuritySection({
 }) {
   const t = useTranslations("dashboard.security");
   const tActivity = useTranslations("dashboard.activity");
+  const tDemo = useTranslations("dashboard.demo");
   const locale = useLocale();
   /** "Chrome on macOS", as Recent activity names it. */
   const deviceName = (userAgent: string | null | undefined) => {
@@ -145,29 +151,42 @@ export function DashboardSecuritySection({
         <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-8">
-        <DashboardChangePasswordForm
-          collapsible
-          onPasswordChanged={() => void sessionsResource.reload()}
-          minPasswordLength={minPasswordLength}
-          signOutForced={signOutOnPasswordChange}
-        />
-
-        <Separator />
-
-        <DashboardTwoFactorSection adminConsoleUrl={adminConsoleUrl} returnUrl={returnUrl} />
-
-        <Separator />
-
-        <DashboardPasskeysSection />
-
-        <Separator />
-
-        {socialProviders.length ? (
+        {lockedSignIn ? (
           <>
-            <DashboardConnectedAccounts providers={socialProviders} />
+            <Alert>
+              <FlaskConical aria-hidden />
+              <AlertTitle>{tDemo("title")}</AlertTitle>
+              <AlertDescription>{tDemo("userBody")}</AlertDescription>
+            </Alert>
             <Separator />
           </>
-        ) : null}
+        ) : (
+          <>
+          <DashboardChangePasswordForm
+            collapsible
+            onPasswordChanged={() => void sessionsResource.reload()}
+            minPasswordLength={minPasswordLength}
+            signOutForced={signOutOnPasswordChange}
+          />
+
+          <Separator />
+
+          <DashboardTwoFactorSection adminConsoleUrl={adminConsoleUrl} returnUrl={returnUrl} />
+
+          <Separator />
+
+          <DashboardPasskeysSection />
+
+          <Separator />
+
+          {socialProviders.length ? (
+            <>
+              <DashboardConnectedAccounts providers={socialProviders} />
+              <Separator />
+            </>
+          ) : null}
+          </>
+        )}
 
         <div id="sessions" className="scroll-mt-32 space-y-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
