@@ -10,7 +10,7 @@
       "identifierLabel": "E-mail ou nom d’utilisateur",
       "identifierPlaceholder": "vous@exemple.com ou votre_identifiant",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@exemple.com",
+      "emailPlaceholder": "vous@exemple.com",
       "passwordLabel": "Mot de passe",
       "forgotPasswordLink": "Mot de passe oublié ?",
       "submit": "Connexion",
@@ -106,7 +106,7 @@
       "title": "Réinitialiser votre mot de passe",
       "description": "Saisissez l’e-mail associé à votre compte. S’il existe, nous vous enverrons un lien pour choisir un nouveau mot de passe.",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@exemple.com",
+      "emailPlaceholder": "vous@exemple.com",
       "emailHint": "Utilisez le même e-mail qu’à l’inscription. Si vous vous connectez avec un nom d’utilisateur, la récupération utilise tout de même l’e-mail du compte.",
       "submit": "Envoyer le lien",
       "submitting": "Envoi…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Nom complet",
       "namePlaceholder": "Jean Dupont",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@exemple.com",
+      "emailPlaceholder": "vous@exemple.com",
       "emailDescription": "Nous l'utiliserons pour vous contacter. Nous ne partagerons pas votre e-mail.",
       "passwordLabel": "Mot de passe",
       "confirmPasswordLabel": "Confirmer le mot de passe",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "Impossible de charger les clients OAuth",
           "loadErrorTitle": "Impossible de charger les applications",
-          "searchPlaceholder": "Rechercher par nom, ID client, URI de redirection ou type d’autorisation…",
+          "searchPlaceholder": "Rechercher des applications…",
           "searchLabel": "Rechercher des applications",
           "clientType": "Type de client",
           "registeredBy": "Enregistré par",
@@ -408,7 +408,7 @@
             "required": "Requis"
           },
           "loadingRows": "Chargement des applications…",
-          "empty": "Aucun client OAuth pour ce compte pour l’instant.",
+          "empty": "Aucune application enregistrée pour l’instant.",
           "noMatch": "Aucune application ne correspond à vos filtres.",
           "linkedApis": "API liées : {apis}",
           "noApplications": "0 application",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Enregistrer une application",
           "title": "Enregistrer une application OAuth",
-          "description": "Crée un client lié à votre compte via <code>{endpoint}</code> (les applications de confiance peuvent définir <code>{field}</code>). Voir <link>Better Auth, Create client</link>.",
+          "description": "Enregistre une application qui connecte les utilisateurs avec ce serveur. Son identifiant client, et son secret pour une application confidentielle, s’affichent une fois enregistrée.",
           "nameLabel": "Nom de l’application",
           "namePlaceholder": "Mon application",
           "redirectUrisLabel": "URI de redirection",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Ajouter un utilisateur",
           "title": "Ajouter un utilisateur",
-          "description": "Crée un compte via <code>createUser</code>.",
+          "description": "Crée un compte qui peut se connecter avec cet e-mail et ce mot de passe.",
           "email": "E-mail",
           "password": "Mot de passe",
           "name": "Nom",
@@ -1855,7 +1855,7 @@
         "title": "Consentements",
         "description": "Les autorisations accordées par les utilisateurs aux clients OAuth, avec les portées et leur date.",
         "panel": {
-          "searchPlaceholder": "Rechercher par utilisateur, client, ID de consentement, référence ou scope…",
+          "searchPlaceholder": "Rechercher des consentements…",
           "searchLabel": "Rechercher des consentements",
           "filter": {
             "placeholder": "Filtrer par scope",
@@ -1970,7 +1970,8 @@
             "require_password_change": "A exigé un changement de mot de passe",
             "cancel_password_change": "A annulé un changement de mot de passe",
             "inactive_disabled": "Désactivé après inactivité",
-            "inactive_deleted": "Supprimé après inactivité"
+            "inactive_deleted": "Supprimé après inactivité",
+            "inactive_kept": "Conservé après un avertissement d’inactivité"
           },
           "oauth_client": {
             "create": "Client OAuth enregistré",
@@ -3357,8 +3358,8 @@
         "disable": "Le compte {brand} {email} n’a pas été utilisé depuis longtemps. Il sera désactivé le {date} et ne pourra plus se connecter.",
         "delete": "Le compte {brand} {email} n’a pas été utilisé depuis longtemps. Il sera supprimé le {date}, avec tout ce qui y est lié."
       },
-      "keep": "Pour le conserver, connectez-vous d’ici là. Rien d’autre à faire.",
-      "button": "Me connecter pour garder mon compte",
+      "keep": "Pour le conserver, utilisez le bouton ci-dessous ou connectez-vous d’ici là. Rien d’autre à faire.",
+      "button": "Conserver mon compte",
       "footnote": "Vous recevez cet e-mail car les comptes inutilisés depuis longtemps sont fermés sur ce service."
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "Votre compte a été déconnecté partout. Ouvrez l’e-mail que nous venons d’envoyer pour choisir un nouveau mot de passe. Si vous utilisez la double authentification, vérifiez que votre application d’authentification et vos clés d’accès vous appartiennent toujours.",
     "errors": {
       "invalid": "Ce lien a expiré ou a déjà été utilisé. Par précaution, réinitialisez votre mot de passe depuis la page de connexion.",
+      "failed": "Une erreur s’est produite. Réessayez."
+    }
+  },
+  "keepAccount": {
+    "title": "Conserver votre compte",
+    "description": "Confirmez que vous utilisez encore ce compte, et il ne sera pas fermé. Inutile de vous connecter.",
+    "confirm": "Conserver mon compte",
+    "toSignIn": "Aller à la connexion",
+    "doneTitle": "Votre compte est conservé",
+    "doneBody": "Il compte comme utilisé à partir d’aujourd’hui. S’il reste de nouveau longtemps inutilisé, nous vous écrirons avant toute action.",
+    "errors": {
+      "invalid": "Ce lien a expiré ou a déjà été utilisé. Connectez-vous pour conserver votre compte.",
       "failed": "Une erreur s’est produite. Réessayez."
     }
   },

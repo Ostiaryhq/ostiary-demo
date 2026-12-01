@@ -10,7 +10,7 @@
       "identifierLabel": "邮箱或用户名",
       "identifierPlaceholder": "you@example.com 或 用户名",
       "emailLabel": "邮箱",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "passwordLabel": "密码",
       "forgotPasswordLink": "忘记密码？",
       "submit": "登录",
@@ -106,7 +106,7 @@
       "title": "重置密码",
       "description": "输入您账户绑定的邮箱。若存在该账户，我们会发送设置新密码的链接。",
       "emailLabel": "邮箱",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailHint": "请使用注册时的邮箱。若您通常使用用户名登录，找回密码仍使用账户邮箱。",
       "submit": "发送重置链接",
       "submitting": "正在发送…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "姓名",
       "namePlaceholder": "张三",
       "emailLabel": "邮箱",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailDescription": "我们将用此邮箱联系您，不会与他人共享。",
       "passwordLabel": "密码",
       "confirmPasswordLabel": "确认密码",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "无法加载 OAuth 客户端",
           "loadErrorTitle": "无法加载应用",
-          "searchPlaceholder": "按名称、客户端 ID、重定向 URI 或授权类型搜索…",
+          "searchPlaceholder": "搜索应用…",
           "searchLabel": "搜索应用",
           "clientType": "客户端类型",
           "registeredBy": "注册方式",
@@ -408,7 +408,7 @@
             "required": "必需"
           },
           "loadingRows": "正在加载应用…",
-          "empty": "此账户还没有 OAuth 客户端。",
+          "empty": "尚未注册任何应用。",
           "noMatch": "没有符合筛选条件的应用。",
           "linkedApis": "关联的 API：{apis}",
           "noApplications": "0 个应用",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "注册应用",
           "title": "注册 OAuth 应用",
-          "description": "通过 <code>{endpoint}</code> 创建与你的账户关联的客户端（受信任的应用可设置 <code>{field}</code>）。请参阅 <link>Better Auth：创建客户端</link>。",
+          "description": "注册一个通过此服务器为用户登录的应用。注册后会显示其客户端 ID，机密应用还会显示其密钥。",
           "nameLabel": "应用名称",
           "namePlaceholder": "我的应用",
           "redirectUrisLabel": "重定向 URI",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "添加用户",
           "title": "添加用户",
-          "description": "通过 <code>createUser</code> 创建账户。",
+          "description": "创建一个可用此邮箱和密码登录的账户。",
           "email": "邮箱",
           "password": "密码",
           "name": "名称",
@@ -1855,7 +1855,7 @@
         "title": "授权记录",
         "description": "用户授予 OAuth 客户端的权限，包括范围和授予时间。",
         "panel": {
-          "searchPlaceholder": "按用户、客户端、同意 ID、引用或权限范围搜索…",
+          "searchPlaceholder": "搜索授权记录…",
           "searchLabel": "搜索授权记录",
           "filter": {
             "placeholder": "按权限范围筛选",
@@ -1970,7 +1970,8 @@
             "require_password_change": "要求更改密码",
             "cancel_password_change": "取消了密码更改要求",
             "inactive_disabled": "因不活跃被停用",
-            "inactive_deleted": "因不活跃被删除"
+            "inactive_deleted": "因不活跃被删除",
+            "inactive_kept": "在不活跃警告后保留"
           },
           "oauth_client": {
             "create": "注册了 OAuth 客户端",
@@ -3357,8 +3358,8 @@
         "disable": "{brand} 账户 {email} 已长时间未使用。它将于 {date} 停用，之后无法登录。",
         "delete": "{brand} 账户 {email} 已长时间未使用。它将于 {date} 连同所有相关内容一起删除。"
       },
-      "keep": "如需保留，请在此之前登录。无需其他操作。",
-      "button": "登录并保留我的账户",
+      "keep": "如需保留，请使用下方按钮，或在此日期前登录。无需其他操作。",
+      "button": "保留我的账户",
       "footnote": "你收到此邮件是因为本服务会关闭长时间未使用的账户。"
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "你的账户已在所有地方退出登录。打开我们刚发送的邮件来设置新密码。如果你使用双重验证，请确认你的身份验证器和通行密钥仍归你所有。",
     "errors": {
       "invalid": "此链接已过期或已被使用。为安全起见，请在登录页面重置密码。",
+      "failed": "出了点问题，请重试。"
+    }
+  },
+  "keepAccount": {
+    "title": "保留你的账户",
+    "description": "确认你仍在使用此账户，它就不会被关闭。无需登录。",
+    "confirm": "保留我的账户",
+    "toSignIn": "前往登录",
+    "doneTitle": "你的账户已保留",
+    "doneBody": "从今天起视为已使用。如果再次长期未使用，我们会在采取任何操作前给你发邮件。",
+    "errors": {
+      "invalid": "此链接已过期或已被使用。请登录以保留你的账户。",
       "failed": "出了点问题，请重试。"
     }
   },

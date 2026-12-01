@@ -10,7 +10,7 @@
       "identifierLabel": "Email o nome utente",
       "identifierPlaceholder": "tu@esempio.com o your_username",
       "emailLabel": "Email",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "tu@esempio.com",
       "passwordLabel": "Password",
       "forgotPasswordLink": "Password dimenticata?",
       "submit": "Accedi",
@@ -106,7 +106,7 @@
       "title": "Reimposta la password",
       "description": "Inserisci l’email del tuo account. Se esiste, ti invieremo un link per scegliere una nuova password.",
       "emailLabel": "Email",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "tu@esempio.com",
       "emailHint": "Usa la stessa email con cui ti sei registrato. Anche se di solito accedi con un nome utente, il recupero usa l’email del tuo account.",
       "submit": "Invia link di reimpostazione",
       "submitting": "Invio…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Nome completo",
       "namePlaceholder": "Mario Rossi",
       "emailLabel": "Email",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "tu@esempio.com",
       "emailDescription": "La useremo per contattarti. Non condivideremo la tua email con nessun altro.",
       "passwordLabel": "Password",
       "confirmPasswordLabel": "Conferma password",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "Impossibile caricare i client OAuth",
           "loadErrorTitle": "Impossibile caricare le applicazioni",
-          "searchPlaceholder": "Cerca per nome, client ID, URI di reindirizzamento o grant…",
+          "searchPlaceholder": "Cerca applicazioni…",
           "searchLabel": "Cerca applicazioni",
           "clientType": "Tipo di client",
           "registeredBy": "Registrato da",
@@ -408,7 +408,7 @@
             "required": "Obbligatorio"
           },
           "loadingRows": "Caricamento applicazioni…",
-          "empty": "Ancora nessun client OAuth per questo account.",
+          "empty": "Nessuna applicazione registrata.",
           "noMatch": "Nessuna applicazione corrisponde ai filtri.",
           "linkedApis": "API collegate: {apis}",
           "noApplications": "0 applicazioni",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Registra applicazione",
           "title": "Registra applicazione OAuth",
-          "description": "Crea un client legato al tuo account tramite <code>{endpoint}</code> (le app attendibili possono impostare <code>{field}</code>). Vedi <link>Better Auth, Create client</link>.",
+          "description": "Registra un'app che fa accedere le persone con questo server. Il suo client ID, e il secret per un'app riservata, vengono mostrati dopo la registrazione.",
           "nameLabel": "Nome dell’applicazione",
           "namePlaceholder": "La mia app",
           "redirectUrisLabel": "URI di reindirizzamento",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Aggiungi utente",
           "title": "Aggiungi utente",
-          "description": "Crea un account tramite <code>createUser</code>.",
+          "description": "Crea un account che può accedere con questa email e questa password.",
           "email": "Email",
           "password": "Password",
           "name": "Nome",
@@ -1855,7 +1855,7 @@
         "title": "Consensi",
         "description": "Autorizzazioni che le persone hanno concesso ai client OAuth, con gli scope e la data in cui sono state concesse.",
         "panel": {
-          "searchPlaceholder": "Cerca per utente, client, ID consenso, riferimento o scope…",
+          "searchPlaceholder": "Cerca consensi…",
           "searchLabel": "Cerca consensi",
           "filter": {
             "placeholder": "Filtro per scope",
@@ -1970,7 +1970,8 @@
             "require_password_change": "Ha richiesto un cambio di password",
             "cancel_password_change": "Ha annullato un cambio di password",
             "inactive_disabled": "Disattivato per inattività",
-            "inactive_deleted": "Eliminato per inattività"
+            "inactive_deleted": "Eliminato per inattività",
+            "inactive_kept": "Mantenuto dopo un avviso di inattività"
           },
           "oauth_client": {
             "create": "Client OAuth registrato",
@@ -3357,8 +3358,8 @@
         "disable": "L’account {brand} {email} non viene usato da molto tempo. Verrà disattivato il {date} e non potrà più accedere.",
         "delete": "L’account {brand} {email} non viene usato da molto tempo. Verrà eliminato il {date}, con tutto ciò che vi è collegato."
       },
-      "keep": "Per mantenerlo, accedi prima di allora. Non c’è altro da fare.",
-      "button": "Accedi per mantenere l’account",
+      "keep": "Per mantenerlo, usa il pulsante qui sotto o accedi entro quella data. Non c'è altro da fare.",
+      "button": "Mantieni il mio account",
       "footnote": "Ricevi questa email perché gli account inutilizzati da molto tempo vengono chiusi su questo servizio."
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "Il tuo account è stato disconnesso ovunque. Apri l’email che ti abbiamo appena inviato per scegliere una nuova password. Se usi l’autenticazione a due fattori, verifica che la tua app di autenticazione e le passkey siano ancora tue.",
     "errors": {
       "invalid": "Questo link è scaduto o è già stato usato. Per sicurezza, reimposta la password dalla pagina di accesso.",
+      "failed": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "keepAccount": {
+    "title": "Mantieni il tuo account",
+    "description": "Conferma che usi ancora questo account e non verrà chiuso. Non serve accedere.",
+    "confirm": "Mantieni il mio account",
+    "toSignIn": "Vai all'accesso",
+    "doneTitle": "Il tuo account è mantenuto",
+    "doneBody": "Conta come usato da oggi. Se resterà di nuovo a lungo inutilizzato, ti scriveremo prima di fare qualsiasi cosa.",
+    "errors": {
+      "invalid": "Questo link è scaduto o è già stato usato. Accedi per mantenere il tuo account.",
       "failed": "Qualcosa è andato storto. Riprova."
     }
   },

@@ -10,7 +10,7 @@
       "identifierLabel": "E-mail nebo uživatelské jméno",
       "identifierPlaceholder": "you@example.com nebo your_username",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "passwordLabel": "Heslo",
       "forgotPasswordLink": "Zapomněli jste heslo?",
       "submit": "Přihlásit se",
@@ -106,7 +106,7 @@
       "title": "Obnovení hesla",
       "description": "Zadejte e-mail svého účtu. Pokud účet existuje, pošleme vám odkaz pro nastavení nového hesla.",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailHint": "Použijte stejný e-mail, se kterým jste se registrovali. I když se obvykle přihlašujete uživatelským jménem, obnovení probíhá přes e-mail účtu.",
       "submit": "Poslat odkaz pro obnovení",
       "submitting": "Odesílání…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Celé jméno",
       "namePlaceholder": "Jan Novák",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailDescription": "Použijeme ho, abychom vás mohli kontaktovat. Váš e-mail nikomu dalšímu neposkytneme.",
       "passwordLabel": "Heslo",
       "confirmPasswordLabel": "Potvrzení hesla",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "Klienty OAuth se nepodařilo načíst",
           "loadErrorTitle": "Aplikace se nepodařilo načíst",
-          "searchPlaceholder": "Hledat podle názvu, ID klienta, URI přesměrování nebo grantu…",
+          "searchPlaceholder": "Hledat aplikace…",
           "searchLabel": "Hledat aplikace",
           "clientType": "Typ klienta",
           "registeredBy": "Registrace",
@@ -408,7 +408,7 @@
             "required": "Vyžadován"
           },
           "loadingRows": "Načítání aplikací…",
-          "empty": "Pro tento účet zatím nejsou žádní klienti OAuth.",
+          "empty": "Zatím žádné registrované aplikace.",
           "noMatch": "Vašim filtrům neodpovídají žádné aplikace.",
           "linkedApis": "Propojená API: {apis}",
           "noApplications": "0 aplikací",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Registrovat aplikaci",
           "title": "Registrovat aplikaci OAuth",
-          "description": "Vytvoří klienta vázaného na váš účet přes <code>{endpoint}</code> (důvěryhodné aplikace mohou nastavit <code>{field}</code>). Viz <link>Better Auth, Create client</link>.",
+          "description": "Zaregistruje aplikaci, která přihlašuje uživatele přes tento server. Její client ID a u důvěrné aplikace i tajný klíč se zobrazí po registraci.",
           "nameLabel": "Název aplikace",
           "namePlaceholder": "Moje aplikace",
           "redirectUrisLabel": "URI přesměrování",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Přidat uživatele",
           "title": "Přidat uživatele",
-          "description": "Vytvoří účet přes <code>createUser</code>.",
+          "description": "Vytvoří účet, který se může přihlásit tímto e-mailem a heslem.",
           "email": "E-mail",
           "password": "Heslo",
           "name": "Jméno",
@@ -1855,7 +1855,7 @@
         "title": "Souhlasy",
         "description": "Oprávnění, která lidé udělili klientům OAuth, včetně scopů a data udělení.",
         "panel": {
-          "searchPlaceholder": "Hledat podle uživatele, klienta, ID souhlasu, reference nebo scopu…",
+          "searchPlaceholder": "Hledat souhlasy…",
           "searchLabel": "Hledat souhlasy",
           "filter": {
             "placeholder": "Filtr scopů",
@@ -1970,7 +1970,8 @@
             "require_password_change": "Vyžádal změnu hesla",
             "cancel_password_change": "Zrušil změnu hesla",
             "inactive_disabled": "Deaktivováno kvůli neaktivitě",
-            "inactive_deleted": "Smazáno kvůli neaktivitě"
+            "inactive_deleted": "Smazáno kvůli neaktivitě",
+            "inactive_kept": "Zachován po upozornění na neaktivitu"
           },
           "oauth_client": {
             "create": "Registrace klienta OAuth",
@@ -3357,8 +3358,8 @@
         "disable": "Účet {brand} {email} se dlouho nepoužíval. {date} bude deaktivován a nebude se moci přihlásit.",
         "delete": "Účet {brand} {email} se dlouho nepoužíval. {date} bude smazán se vším, co k němu patří."
       },
-      "keep": "Chcete-li ho zachovat, přihlaste se do té doby. Nic dalšího není potřeba.",
-      "button": "Přihlásit se a zachovat účet",
+      "keep": "Chcete-li ho zachovat, použijte tlačítko níže nebo se do té doby přihlaste. Nic dalšího není třeba.",
+      "button": "Zachovat můj účet",
       "footnote": "Tento e-mail dostáváte, protože dlouho nepoužívané účty se v této službě ruší."
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "Váš účet byl všude odhlášen. Otevřete e-mail, který jsme právě poslali, a nastavte nové heslo. Pokud používáte dvoufázové ověření, zkontrolujte, že ověřovací aplikace a přístupové klíče jsou stále vaše.",
     "errors": {
       "invalid": "Platnost odkazu vypršela nebo už byl použit. Pro jistotu si obnovte heslo na přihlašovací stránce.",
+      "failed": "Něco se pokazilo. Zkuste to znovu."
+    }
+  },
+  "keepAccount": {
+    "title": "Zachovat účet",
+    "description": "Potvrďte, že účet stále používáte, a nebude zrušen. Nemusíte se přihlašovat.",
+    "confirm": "Zachovat můj účet",
+    "toSignIn": "Přejít na přihlášení",
+    "doneTitle": "Váš účet zůstává",
+    "doneBody": "Od dneška se počítá jako používaný. Pokud bude znovu dlouho nepoužívaný, napíšeme vám dřív, než se cokoli stane.",
+    "errors": {
+      "invalid": "Platnost odkazu vypršela nebo už byl použit. Přihlaste se, abyste účet zachovali.",
       "failed": "Něco se pokazilo. Zkuste to znovu."
     }
   },

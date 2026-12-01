@@ -10,7 +10,7 @@
       "identifierLabel": "E-mail eller brugernavn",
       "identifierPlaceholder": "you@example.com eller your_username",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "passwordLabel": "Adgangskode",
       "forgotPasswordLink": "Glemt adgangskode?",
       "submit": "Log ind",
@@ -106,7 +106,7 @@
       "title": "Nulstil din adgangskode",
       "description": "Indtast e-mailen på din konto. Hvis den findes, sender vi dig et link, så du kan vælge en ny adgangskode.",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailHint": "Brug den samme e-mail, som du registrerede dig med. Selvom du normalt logger ind med et brugernavn, bruger gendannelse stadig din kontos e-mail.",
       "submit": "Send nulstillingslink",
       "submitting": "Sender…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Fulde navn",
       "namePlaceholder": "Jens Hansen",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailDescription": "Vi bruger den til at kontakte dig. Vi deler ikke din e-mail med andre.",
       "passwordLabel": "Adgangskode",
       "confirmPasswordLabel": "Bekræft adgangskode",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "OAuth-klienterne kunne ikke indlæses",
           "loadErrorTitle": "Applikationerne kunne ikke indlæses",
-          "searchPlaceholder": "Søg efter navn, klient-id, redirect-URI eller grant…",
+          "searchPlaceholder": "Søg i applikationer…",
           "searchLabel": "Søg i applikationer",
           "clientType": "Klienttype",
           "registeredBy": "Registreret af",
@@ -408,7 +408,7 @@
             "required": "Påkrævet"
           },
           "loadingRows": "Indlæser applikationer…",
-          "empty": "Ingen OAuth-klienter for denne konto endnu.",
+          "empty": "Ingen applikationer registreret endnu.",
           "noMatch": "Ingen applikationer matcher dine filtre.",
           "linkedApis": "Tilknyttede API'er: {apis}",
           "noApplications": "0 applikationer",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Registrer applikation",
           "title": "Registrer OAuth-applikation",
-          "description": "Opretter en klient knyttet til din konto via <code>{endpoint}</code> (betroede apps kan angive <code>{field}</code>). Se <link>Better Auth, Create client</link>.",
+          "description": "Registrerer en app, der logger folk ind med denne server. Dens klient-id og, for en fortrolig app, dens hemmelighed vises, når den er registreret.",
           "nameLabel": "Applikationens navn",
           "namePlaceholder": "Min app",
           "redirectUrisLabel": "Redirect-URI'er",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Tilføj bruger",
           "title": "Tilføj bruger",
-          "description": "Opretter en konto via <code>createUser</code>.",
+          "description": "Opretter en konto, der kan logge ind med denne e-mail og adgangskode.",
           "email": "E-mail",
           "password": "Adgangskode",
           "name": "Navn",
@@ -1855,7 +1855,7 @@
         "title": "Samtykke",
         "description": "Tilladelser, som personer har givet OAuth-klienter, med deres scopes og tidspunktet, de blev givet.",
         "panel": {
-          "searchPlaceholder": "Søg efter bruger, klient, samtykke-id, reference eller scope…",
+          "searchPlaceholder": "Søg i samtykker…",
           "searchLabel": "Søg i samtykker",
           "filter": {
             "placeholder": "Scope-filter",
@@ -1970,7 +1970,8 @@
             "require_password_change": "Krævede et adgangskodeskift",
             "cancel_password_change": "Annullerede et adgangskodeskift",
             "inactive_disabled": "Deaktiveret efter inaktivitet",
-            "inactive_deleted": "Slettet efter inaktivitet"
+            "inactive_deleted": "Slettet efter inaktivitet",
+            "inactive_kept": "Bevaret efter inaktivitetsadvarsel"
           },
           "oauth_client": {
             "create": "Registrerede OAuth-klient",
@@ -3357,8 +3358,8 @@
         "disable": "{brand}-kontoen {email} har ikke været brugt i lang tid. Den deaktiveres den {date} og kan derefter ikke logge ind.",
         "delete": "{brand}-kontoen {email} har ikke været brugt i lang tid. Den slettes den {date} med alt, der er knyttet til den."
       },
-      "keep": "Log ind inden da for at beholde den. Der er ikke andet at gøre.",
-      "button": "Log ind og behold min konto",
+      "keep": "Brug knappen nedenfor, eller log ind inden da, for at beholde den. Mere skal du ikke gøre.",
+      "button": "Behold min konto",
       "footnote": "Du får denne e-mail, fordi konti, der ikke har været brugt længe, lukkes på denne tjeneste."
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "Din konto blev logget ud overalt. Åbn den mail, vi lige har sendt, for at vælge en ny adgangskode. Hvis du bruger totrinsgodkendelse, så tjek, at din godkendelsesapp og dine adgangsnøgler stadig er dine.",
     "errors": {
       "invalid": "Linket er udløbet eller allerede brugt. Nulstil for en sikkerheds skyld din adgangskode fra loginsiden.",
+      "failed": "Noget gik galt. Prøv igen."
+    }
+  },
+  "keepAccount": {
+    "title": "Behold din konto",
+    "description": "Bekræft, at du stadig bruger kontoen, så bliver den ikke lukket. Du behøver ikke logge ind.",
+    "confirm": "Behold min konto",
+    "toSignIn": "Gå til login",
+    "doneTitle": "Din konto bevares",
+    "doneBody": "Den tæller som brugt fra i dag. Hvis den igen står ubrugt længe, skriver vi til dig, før der sker noget.",
+    "errors": {
+      "invalid": "Linket er udløbet eller allerede brugt. Log ind for at beholde din konto.",
       "failed": "Noget gik galt. Prøv igen."
     }
   },

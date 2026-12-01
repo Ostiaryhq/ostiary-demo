@@ -10,7 +10,7 @@
       "identifierLabel": "メールアドレスまたはユーザー名",
       "identifierPlaceholder": "you@example.com または your_username",
       "emailLabel": "メールアドレス",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "passwordLabel": "パスワード",
       "forgotPasswordLink": "パスワードをお忘れですか?",
       "submit": "ログイン",
@@ -106,7 +106,7 @@
       "title": "パスワードをリセット",
       "description": "アカウントのメールアドレスを入力してください。アカウントが存在する場合、新しいパスワードを設定するためのリンクをお送りします。",
       "emailLabel": "メールアドレス",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailHint": "登録時と同じメールアドレスを使用してください。普段ユーザー名でサインインしている場合も、復旧にはアカウントのメールアドレスを使用します。",
       "submit": "リセットリンクを送信",
       "submitting": "送信中…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "氏名",
       "namePlaceholder": "山田 太郎",
       "emailLabel": "メールアドレス",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailDescription": "ご連絡のために使用します。メールアドレスを第三者と共有することはありません。",
       "passwordLabel": "パスワード",
       "confirmPasswordLabel": "パスワードの確認",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "OAuth クライアントを読み込めませんでした",
           "loadErrorTitle": "アプリケーションを読み込めませんでした",
-          "searchPlaceholder": "名前、クライアント ID、リダイレクト URI、グラントで検索…",
+          "searchPlaceholder": "アプリケーションを検索…",
           "searchLabel": "アプリケーションを検索",
           "clientType": "クライアントの種類",
           "registeredBy": "登録方法",
@@ -408,7 +408,7 @@
             "required": "必須"
           },
           "loadingRows": "アプリケーションを読み込み中…",
-          "empty": "このアカウントの OAuth クライアントはまだありません。",
+          "empty": "登録されたアプリケーションはまだありません。",
           "noMatch": "フィルターに一致するアプリケーションはありません。",
           "linkedApis": "連携 API: {apis}",
           "noApplications": "0 件のアプリケーション",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "アプリケーションを登録",
           "title": "OAuth アプリケーションを登録",
-          "description": "<code>{endpoint}</code> を通じて、あなたのアカウントに紐づくクライアントを作成します（信頼済みアプリは <code>{field}</code> を設定できます）。<link>Better Auth の「Create client」</link>を参照してください。",
+          "description": "このサーバーでサインインさせるアプリを登録します。登録後にクライアント ID と、機密アプリの場合はシークレットが表示されます。",
           "nameLabel": "アプリケーション名",
           "namePlaceholder": "マイアプリ",
           "redirectUrisLabel": "リダイレクト URI",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "ユーザーを追加",
           "title": "ユーザーを追加",
-          "description": "<code>createUser</code> を使ってアカウントを作成します。",
+          "description": "このメールアドレスとパスワードでサインインできるアカウントを作成します。",
           "email": "メールアドレス",
           "password": "パスワード",
           "name": "名前",
@@ -1855,7 +1855,7 @@
         "title": "同意",
         "description": "ユーザーが OAuth クライアントに付与した権限と、そのスコープおよび付与日時。",
         "panel": {
-          "searchPlaceholder": "ユーザー、クライアント、同意 ID、参照、スコープで検索…",
+          "searchPlaceholder": "同意を検索…",
           "searchLabel": "同意を検索",
           "filter": {
             "placeholder": "スコープで絞り込み",
@@ -1970,7 +1970,8 @@
             "require_password_change": "パスワード変更を要求",
             "cancel_password_change": "パスワード変更の要求を取り消し",
             "inactive_disabled": "非アクティブのため無効化",
-            "inactive_deleted": "非アクティブのため削除"
+            "inactive_deleted": "非アクティブのため削除",
+            "inactive_kept": "非アクティブ警告の後に維持"
           },
           "oauth_client": {
             "create": "OAuth クライアントを登録",
@@ -3357,8 +3358,8 @@
         "disable": "{brand} アカウント {email} は長期間使われていません。{date} に無効化され、その後はサインインできなくなります。",
         "delete": "{brand} アカウント {email} は長期間使われていません。{date} に、関連するすべてと一緒に削除されます。"
       },
-      "keep": "保持するには、それまでにサインインしてください。ほかに必要な操作はありません。",
-      "button": "サインインしてアカウントを保持",
+      "keep": "維持するには、下のボタンを使うか、それまでにサインインしてください。ほかに必要なことはありません。",
+      "button": "アカウントを維持する",
       "footnote": "このサービスでは長期間使われていないアカウントが閉鎖されるため、このメールをお送りしています。"
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "アカウントはすべての場所からサインアウトされました。先ほどお送りしたメールを開き、新しいパスワードを設定してください。2 段階認証を使用している場合は、認証アプリとパスキーが今もご自身のものか確認してください。",
     "errors": {
       "invalid": "このリンクは期限切れか、すでに使用されています。念のため、サインインページからパスワードをリセットしてください。",
+      "failed": "問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "keepAccount": {
+    "title": "アカウントを維持する",
+    "description": "このアカウントをまだ使っていることを確認すると、閉鎖されません。サインインは不要です。",
+    "confirm": "アカウントを維持する",
+    "toSignIn": "サインインへ",
+    "doneTitle": "アカウントは維持されます",
+    "doneBody": "本日から使用中として扱われます。再び長期間使われない場合は、何かが起こる前にメールでお知らせします。",
+    "errors": {
+      "invalid": "このリンクは期限切れか、すでに使用されています。アカウントを維持するにはサインインしてください。",
       "failed": "問題が発生しました。もう一度お試しください。"
     }
   },

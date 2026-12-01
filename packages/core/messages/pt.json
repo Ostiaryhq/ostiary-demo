@@ -10,7 +10,7 @@
       "identifierLabel": "E-mail ou nome de usuário",
       "identifierPlaceholder": "voce@exemplo.com ou seu_usuario",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "voce@exemplo.com",
       "passwordLabel": "Senha",
       "forgotPasswordLink": "Esqueceu a senha?",
       "submit": "Entrar",
@@ -106,7 +106,7 @@
       "title": "Redefinir sua senha",
       "description": "Digite o e-mail da sua conta. Se ela existir, enviaremos um link para você escolher uma nova senha.",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "voce@exemplo.com",
       "emailHint": "Use o mesmo e-mail com que você se cadastrou. Mesmo que você costume entrar com um nome de usuário, a recuperação usa o e-mail da sua conta.",
       "submit": "Enviar link de redefinição",
       "submitting": "Enviando…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Nome completo",
       "namePlaceholder": "João Silva",
       "emailLabel": "E-mail",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "voce@exemplo.com",
       "emailDescription": "Usaremos este endereço para entrar em contato com você. Não compartilharemos seu e-mail com mais ninguém.",
       "passwordLabel": "Senha",
       "confirmPasswordLabel": "Confirmar senha",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "Falha ao carregar os clientes OAuth",
           "loadErrorTitle": "Não foi possível carregar as aplicações",
-          "searchPlaceholder": "Pesquisar por nome, ID do cliente, URI de redirecionamento ou concessão…",
+          "searchPlaceholder": "Pesquisar aplicações…",
           "searchLabel": "Pesquisar aplicações",
           "clientType": "Tipo de cliente",
           "registeredBy": "Registrado por",
@@ -408,7 +408,7 @@
             "required": "Obrigatório"
           },
           "loadingRows": "Carregando aplicações…",
-          "empty": "Nenhum cliente OAuth para esta conta ainda.",
+          "empty": "Nenhum aplicativo registrado ainda.",
           "noMatch": "Nenhuma aplicação corresponde aos filtros.",
           "linkedApis": "APIs vinculadas: {apis}",
           "noApplications": "0 aplicações",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Registrar aplicação",
           "title": "Registrar aplicação OAuth",
-          "description": "Cria um cliente vinculado à sua conta via <code>{endpoint}</code> (apps confiáveis podem definir <code>{field}</code>). Veja <link>Better Auth, Create client</link>.",
+          "description": "Registra um app que faz as pessoas entrarem com este servidor. O ID do cliente, e o segredo de um app confidencial, aparecem após o registro.",
           "nameLabel": "Nome da aplicação",
           "namePlaceholder": "Meu app",
           "redirectUrisLabel": "URIs de redirecionamento",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Adicionar usuário",
           "title": "Adicionar usuário",
-          "description": "Cria uma conta via <code>createUser</code>.",
+          "description": "Cria uma conta que pode entrar com este email e esta senha.",
           "email": "E-mail",
           "password": "Senha",
           "name": "Nome",
@@ -1855,7 +1855,7 @@
         "title": "Consentimento",
         "description": "Permissões que as pessoas concederam a clientes OAuth, com os scopes e quando foram concedidas.",
         "panel": {
-          "searchPlaceholder": "Pesquisar por usuário, cliente, ID do consentimento, referência ou scope…",
+          "searchPlaceholder": "Pesquisar consentimentos…",
           "searchLabel": "Pesquisar consentimentos",
           "filter": {
             "placeholder": "Filtro de scope",
@@ -1970,7 +1970,8 @@
             "require_password_change": "Exigiu uma alteração de senha",
             "cancel_password_change": "Cancelou uma alteração de senha",
             "inactive_disabled": "Desativada por inatividade",
-            "inactive_deleted": "Eliminada por inatividade"
+            "inactive_deleted": "Eliminada por inatividade",
+            "inactive_kept": "Mantida após aviso de inatividade"
           },
           "oauth_client": {
             "create": "Registrou cliente OAuth",
@@ -3357,8 +3358,8 @@
         "disable": "A conta {brand} {email} não é usada há muito tempo. Será desativada a {date} e deixará de poder entrar.",
         "delete": "A conta {brand} {email} não é usada há muito tempo. Será eliminada a {date}, com tudo o que lhe está ligado."
       },
-      "keep": "Para a manter, inicie sessão antes disso. Não há mais nada a fazer.",
-      "button": "Entrar e manter a minha conta",
+      "keep": "Para mantê-la, use o botão abaixo ou entre antes dessa data. Não há mais nada a fazer.",
+      "button": "Manter minha conta",
       "footnote": "Recebe este email porque as contas sem uso há muito tempo são encerradas neste serviço."
     }
   },
@@ -3399,6 +3400,18 @@
     "errors": {
       "invalid": "Este link expirou ou já foi usado. Por segurança, reponha a palavra-passe a partir da página de início de sessão.",
       "failed": "Algo correu mal. Tente novamente."
+    }
+  },
+  "keepAccount": {
+    "title": "Manter sua conta",
+    "description": "Confirme que você ainda usa esta conta e ela não será encerrada. Não é preciso entrar.",
+    "confirm": "Manter minha conta",
+    "toSignIn": "Ir para o login",
+    "doneTitle": "Sua conta foi mantida",
+    "doneBody": "Ela conta como usada a partir de hoje. Se ficar muito tempo sem uso de novo, enviaremos um email antes de qualquer ação.",
+    "errors": {
+      "invalid": "Este link expirou ou já foi usado. Entre para manter sua conta.",
+      "failed": "Algo deu errado. Tente novamente."
     }
   },
   "breachedPassword": {

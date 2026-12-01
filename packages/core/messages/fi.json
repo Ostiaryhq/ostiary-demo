@@ -10,7 +10,7 @@
       "identifierLabel": "Sähköposti tai käyttäjänimi",
       "identifierPlaceholder": "you@example.com tai your_username",
       "emailLabel": "Sähköposti",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "passwordLabel": "Salasana",
       "forgotPasswordLink": "Unohditko salasanan?",
       "submit": "Kirjaudu",
@@ -106,7 +106,7 @@
       "title": "Nollaa salasanasi",
       "description": "Anna tilisi sähköpostiosoite. Jos tili on olemassa, lähetämme linkin uuden salasanan valitsemiseen.",
       "emailLabel": "Sähköposti",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailHint": "Käytä samaa sähköpostiosoitetta, jolla rekisteröidyit. Vaikka kirjautuisit yleensä käyttäjänimellä, palautus käyttää tilisi sähköpostiosoitetta.",
       "submit": "Lähetä nollauslinkki",
       "submitting": "Lähetetään…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Koko nimi",
       "namePlaceholder": "Matti Meikäläinen",
       "emailLabel": "Sähköposti",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "you@example.com",
       "emailDescription": "Käytämme tätä ottaaksemme sinuun yhteyttä. Emme jaa sähköpostiosoitettasi kenellekään muulle.",
       "passwordLabel": "Salasana",
       "confirmPasswordLabel": "Vahvista salasana",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "OAuth-asiakkaiden lataus epäonnistui",
           "loadErrorTitle": "Sovelluksia ei voitu ladata",
-          "searchPlaceholder": "Hae nimellä, asiakastunnuksella, uudelleenohjausosoitteella tai grant-tyypillä…",
+          "searchPlaceholder": "Hae sovelluksia…",
           "searchLabel": "Hae sovelluksia",
           "clientType": "Asiakastyyppi",
           "registeredBy": "Rekisteröijä",
@@ -408,7 +408,7 @@
             "required": "Pakollinen"
           },
           "loadingRows": "Ladataan sovelluksia…",
-          "empty": "Tällä tilillä ei ole vielä OAuth-asiakkaita.",
+          "empty": "Ei vielä rekisteröityjä sovelluksia.",
           "noMatch": "Mikään sovellus ei vastaa suodattimia.",
           "linkedApis": "Linkitetyt API:t: {apis}",
           "noApplications": "0 sovellusta",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Rekisteröi sovellus",
           "title": "Rekisteröi OAuth-sovellus",
-          "description": "Luo tiliisi sidotun asiakkaan päätepisteen <code>{endpoint}</code> kautta (luotetut sovellukset voivat asettaa kentän <code>{field}</code>). Katso <link>Better Auth, Create client</link>.",
+          "description": "Rekisteröi sovelluksen, joka kirjaa ihmiset sisään tällä palvelimella. Sen client ID ja luottamuksellisen sovelluksen salaisuus näytetään rekisteröinnin jälkeen.",
           "nameLabel": "Sovelluksen nimi",
           "namePlaceholder": "Oma sovellus",
           "redirectUrisLabel": "Uudelleenohjausosoitteet",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Lisää käyttäjä",
           "title": "Lisää käyttäjä",
-          "description": "Luo tilin metodilla <code>createUser</code>.",
+          "description": "Luo tilin, joka voi kirjautua tällä sähköpostilla ja salasanalla.",
           "email": "Sähköposti",
           "password": "Salasana",
           "name": "Nimi",
@@ -1855,7 +1855,7 @@
         "title": "Suostumukset",
         "description": "Käyttöoikeudet, jotka ihmiset ovat myöntäneet OAuth-asiakkaille, sekä scopet ja myöntämisajankohdat.",
         "panel": {
-          "searchPlaceholder": "Hae käyttäjällä, asiakkaalla, suostumuksen tunnuksella, viitteellä tai scopella…",
+          "searchPlaceholder": "Hae suostumuksia…",
           "searchLabel": "Hae suostumuksia",
           "filter": {
             "placeholder": "Scope-suodatin",
@@ -1970,7 +1970,8 @@
             "require_password_change": "Vaati salasanan vaihdon",
             "cancel_password_change": "Perui salasanan vaihdon",
             "inactive_disabled": "Poistettu käytöstä passiivisuuden vuoksi",
-            "inactive_deleted": "Poistettu passiivisuuden vuoksi"
+            "inactive_deleted": "Poistettu passiivisuuden vuoksi",
+            "inactive_kept": "Säilytetty passiivisuusvaroituksen jälkeen"
           },
           "oauth_client": {
             "create": "Rekisteröi OAuth-asiakkaan",
@@ -3357,8 +3358,8 @@
         "disable": "{brand}-tiliä {email} ei ole käytetty pitkään aikaan. Se poistetaan käytöstä {date}, eikä sillä voi sen jälkeen kirjautua.",
         "delete": "{brand}-tiliä {email} ei ole käytetty pitkään aikaan. Se poistetaan {date} kaikkine siihen liittyvine tietoineen."
       },
-      "keep": "Säilyttääksesi sen kirjaudu sisään ennen sitä. Muuta ei tarvitse tehdä.",
-      "button": "Kirjaudu ja säilytä tilini",
+      "keep": "Säilytä se alla olevalla painikkeella tai kirjautumalla ennen sitä. Muuta ei tarvitse tehdä.",
+      "button": "Säilytä tilini",
       "footnote": "Saat tämän viestin, koska pitkään käyttämättömät tilit suljetaan tässä palvelussa."
     }
   },
@@ -3398,6 +3399,18 @@
     "doneBody": "Tilisi kirjattiin ulos kaikkialta. Avaa juuri lähettämämme viesti ja valitse uusi salasana. Jos käytät kaksivaiheista tunnistautumista, tarkista, että todennussovellus ja pääsyavaimet ovat yhä sinun.",
     "errors": {
       "invalid": "Linkki on vanhentunut tai jo käytetty. Nollaa varmuuden vuoksi salasanasi kirjautumissivulta.",
+      "failed": "Jokin meni pieleen. Yritä uudelleen."
+    }
+  },
+  "keepAccount": {
+    "title": "Säilytä tilisi",
+    "description": "Vahvista, että käytät tiliä yhä, niin sitä ei suljeta. Sinun ei tarvitse kirjautua.",
+    "confirm": "Säilytä tilini",
+    "toSignIn": "Siirry kirjautumaan",
+    "doneTitle": "Tilisi säilytetään",
+    "doneBody": "Se lasketaan käytetyksi tästä päivästä. Jos se on taas pitkään käyttämättä, lähetämme sinulle sähköpostia ennen kuin mitään tapahtuu.",
+    "errors": {
+      "invalid": "Linkki on vanhentunut tai jo käytetty. Kirjaudu sisään säilyttääksesi tilisi.",
       "failed": "Jokin meni pieleen. Yritä uudelleen."
     }
   },

@@ -10,7 +10,7 @@
       "identifierLabel": "E-posta veya kullanıcı adı",
       "identifierPlaceholder": "siz@ornek.com veya your_username",
       "emailLabel": "E-posta",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "siz@ornek.com",
       "passwordLabel": "Parola",
       "forgotPasswordLink": "Parolanızı mı unuttunuz?",
       "submit": "Giriş yap",
@@ -106,7 +106,7 @@
       "title": "Parolanızı sıfırlayın",
       "description": "Hesabınızdaki e-posta adresini girin. Hesap varsa yeni bir parola belirlemeniz için size bir bağlantı göndeririz.",
       "emailLabel": "E-posta",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "siz@ornek.com",
       "emailHint": "Kaydolurken kullandığınız e-posta adresini kullanın. Genellikle kullanıcı adıyla giriş yapıyor olsanız da kurtarma hesabınızın e-posta adresini kullanır.",
       "submit": "Sıfırlama bağlantısı gönder",
       "submitting": "Gönderiliyor…",
@@ -151,7 +151,7 @@
       "fullNameLabel": "Ad Soyad",
       "namePlaceholder": "Ahmet Yılmaz",
       "emailLabel": "E-posta",
-      "emailPlaceholder": "m@example.com",
+      "emailPlaceholder": "siz@ornek.com",
       "emailDescription": "Bunu sizinle iletişim kurmak için kullanacağız. E-posta adresinizi kimseyle paylaşmayız.",
       "passwordLabel": "Parola",
       "confirmPasswordLabel": "Parolayı Onaylayın",
@@ -381,7 +381,7 @@
           },
           "loadFailed": "OAuth istemcileri yüklenemedi",
           "loadErrorTitle": "Uygulamalar yüklenemedi",
-          "searchPlaceholder": "Ad, istemci kimliği, yönlendirme URI'si veya grant ile arayın…",
+          "searchPlaceholder": "Uygulamalarda ara…",
           "searchLabel": "Uygulamalarda ara",
           "clientType": "İstemci türü",
           "registeredBy": "Kaydeden",
@@ -408,7 +408,7 @@
             "required": "Gerekli"
           },
           "loadingRows": "Uygulamalar yükleniyor…",
-          "empty": "Bu hesap için henüz OAuth istemcisi yok.",
+          "empty": "Henüz kayıtlı uygulama yok.",
           "noMatch": "Filtrelerinizle eşleşen uygulama yok.",
           "linkedApis": "Bağlı API'ler: {apis}",
           "noApplications": "0 uygulama",
@@ -603,7 +603,7 @@
         "register": {
           "trigger": "Uygulama kaydet",
           "title": "OAuth uygulaması kaydedin",
-          "description": "<code>{endpoint}</code> aracılığıyla hesabınıza bağlı bir istemci oluşturur (güvenilir uygulamalar <code>{field}</code> ayarlayabilir). Bkz. <link>Better Auth, Create client</link>.",
+          "description": "Kişilerin bu sunucuyla oturum açmasını sağlayan bir uygulama kaydeder. İstemci kimliği ve gizli bir uygulama için sırrı, kayıttan sonra gösterilir.",
           "nameLabel": "Uygulama adı",
           "namePlaceholder": "Uygulamam",
           "redirectUrisLabel": "Yönlendirme URI'leri",
@@ -1640,7 +1640,7 @@
         "create": {
           "trigger": "Kullanıcı ekle",
           "title": "Kullanıcı ekleyin",
-          "description": "<code>createUser</code> aracılığıyla bir hesap oluşturur.",
+          "description": "Bu e-posta ve parolayla oturum açabilen bir hesap oluşturur.",
           "email": "E-posta",
           "password": "Parola",
           "name": "Ad",
@@ -1855,7 +1855,7 @@
         "title": "Onaylar",
         "description": "Kullanıcıların OAuth istemcilerine verdiği izinler, scope'ları ve ne zaman verildikleriyle birlikte.",
         "panel": {
-          "searchPlaceholder": "Kullanıcı, istemci, onay kimliği, referans veya scope ile arayın…",
+          "searchPlaceholder": "Onaylarda ara…",
           "searchLabel": "Onaylarda ara",
           "filter": {
             "placeholder": "Scope filtresi",
@@ -1970,7 +1970,8 @@
             "require_password_change": "Parola değişikliği istedi",
             "cancel_password_change": "Parola değişikliğini iptal etti",
             "inactive_disabled": "Etkinsizlik nedeniyle devre dışı bırakıldı",
-            "inactive_deleted": "Etkinsizlik nedeniyle silindi"
+            "inactive_deleted": "Etkinsizlik nedeniyle silindi",
+            "inactive_kept": "Etkinlik uyarısından sonra korundu"
           },
           "oauth_client": {
             "create": "OAuth istemcisi kaydetti",
@@ -3357,8 +3358,8 @@
         "disable": "{brand} hesabı {email} uzun süredir kullanılmadı. {date} tarihinde devre dışı bırakılacak ve artık giriş yapamayacak.",
         "delete": "{brand} hesabı {email} uzun süredir kullanılmadı. {date} tarihinde bağlı her şeyle birlikte silinecek."
       },
-      "keep": "Korumak için o tarihten önce giriş yapın. Başka bir şey yapmanız gerekmez.",
-      "button": "Giriş yap ve hesabımı koru",
+      "keep": "Korumak için aşağıdaki düğmeyi kullanın veya o tarihten önce oturum açın. Başka bir şey yapmanıza gerek yok.",
+      "button": "Hesabımı koru",
       "footnote": "Bu e-postayı, uzun süre kullanılmayan hesaplar bu hizmette kapatıldığı için alıyorsunuz."
     }
   },
@@ -3399,6 +3400,18 @@
     "errors": {
       "invalid": "Bu bağlantının süresi dolmuş veya zaten kullanılmış. Güvenlik için parolanızı oturum açma sayfasından sıfırlayın.",
       "failed": "Bir şeyler ters gitti. Tekrar deneyin."
+    }
+  },
+  "keepAccount": {
+    "title": "Hesabınızı koruyun",
+    "description": "Bu hesabı hâlâ kullandığınızı onaylayın, kapatılmayacak. Oturum açmanız gerekmez.",
+    "confirm": "Hesabımı koru",
+    "toSignIn": "Oturum açmaya git",
+    "doneTitle": "Hesabınız korunuyor",
+    "doneBody": "Bugünden itibaren kullanılmış sayılır. Yeniden uzun süre kullanılmazsa, bir şey olmadan önce size e-posta göndeririz.",
+    "errors": {
+      "invalid": "Bu bağlantının süresi doldu veya zaten kullanıldı. Hesabınızı korumak için oturum açın.",
+      "failed": "Bir sorun oluştu. Tekrar deneyin."
     }
   },
   "breachedPassword": {
