@@ -52,8 +52,13 @@ type SignedInSession = { id: string; userId: string; ipAddress?: string | null; 
  * Never throws: a failure here must not break the sign-in.
  */
 export async function noticeSignIn(ctx: GenericEndpointContext | null | undefined, signedIn: SignedInSession): Promise<void> {
-    // A demo instance: visitors share its example accounts, and it keeps no IP (lib/demo.ts).
-    if (!ctx?.headers || demoMode()) return;
+    if (!ctx?.headers) return;
+    // A demo instance: visitors share its example accounts, so no device tracking or email, and
+    // no IP (lib/demo.ts). The sign-in still goes in the account's Recent activity.
+    if (demoMode()) {
+        await recordAccountEvent("sign_in", signedIn.userId, { sessionId: signedIn.id });
+        return;
+    }
     try {
         const cookie = ctx.context.createAuthCookie(DEVICE_COOKIE, { maxAge: DEVICE_COOKIE_MAX_AGE });
         const stored = await ctx.getSignedCookie(cookie.name, ctx.context.secret);
