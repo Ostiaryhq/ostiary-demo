@@ -55,7 +55,8 @@ export default async function AdminLayout({
     >
       {isDemoAdmin(sessionUser) ? (
         // DEMO_MODE: every change is refused on the server (adminActor, adminJsonRoute, auth hooks).
-        <Alert className="mb-6">
+        // Phones: the console has no top padding there (the page heading has its own); the banner does.
+        <Alert className="mt-3 mb-6 md:mt-0">
           <FlaskConical aria-hidden />
           <AlertTitle>{t("demo.title")}</AlertTitle>
           <AlertDescription>{t("demo.body")}</AlertDescription>
